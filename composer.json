@@ -1,0 +1,15 @@
+{
+    "name": "cdelhierro/drupal-ai-assistant",
+    "description": "Drupal module: Anthropic Claude AI integration for content generation and tag suggestion.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Carlos Del Hierro",
+            "homepage": "https://www.carlosdelhierro.com"
+        }
+    ],
+    "require": {
+        "drupal/key": "^1.17"
+    }
+}

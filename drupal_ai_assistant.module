@@ -1,0 +1,139 @@
+<?php
+
+/**
+ * @file
+ * Drupal AI Assistant — integrates Anthropic Claude into the node editor.
+ *
+ * Hooks:
+ *  - hook_form_alter: injects the AI assistant UI into node edit forms
+ *  - hook_theme: registers Twig templates
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_alter().
+ *
+ * Adds the AI assistant panel to enabled content type edit forms.
+ * The panel contains two tools:
+ *  1. Content generator/enhancer (works on the body field)
+ *  2. Tag suggester (reads title + body, suggests taxonomy terms)
+ */
+function drupal_ai_assistant_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  if (!preg_match('/^node_(\w+)_(edit|add)_form$/', $form_id, $matches)) {
+    return;
+  }
+
+  $bundle = $matches[1];
+
+  /** @var \Drupal\drupal_ai_assistant\Service\ContentEnhancerService $enhancer */
+  $enhancer = \Drupal::service('drupal_ai_assistant.content_enhancer');
+
+  if (!$enhancer->isBundleEnabled($bundle)) {
+    return;
+  }
+
+  if (!\Drupal::currentUser()->hasPermission('use ai assistant')) {
+    return;
+  }
+
+  // Attach JS + CSS libraries.
+  $form['#attached']['library'][] = 'drupal_ai_assistant/assistant';
+  $form['#attached']['drupalSettings']['aiAssistant'] = [
+    'generateUrl'   => \Drupal::urlGenerator()->generateFromRoute('drupal_ai_assistant.generate_content'),
+    'suggestTagsUrl' => \Drupal::urlGenerator()->generateFromRoute('drupal_ai_assistant.suggest_tags'),
+    'csrfToken'     => \Drupal::csrfToken()->get('ai-assistant'),
+  ];
+
+  // AI assistant sidebar panel.
+  $form['ai_assistant'] = [
+    '#type'   => 'details',
+    '#title'  => t('🤖 AI Assistant'),
+    '#open'   => TRUE,
+    '#weight' => 100,
+    '#attributes' => ['id' => 'ai-assistant-panel', 'class' => ['ai-assistant-panel']],
+  ];
+
+  // ── Content enhancer ────────────────────────────────────────────────────────
+  $form['ai_assistant']['content_enhancer'] = [
+    '#type'  => 'fieldset',
+    '#title' => t('Content generator'),
+  ];
+
+  $form['ai_assistant']['content_enhancer']['prompt'] = [
+    '#type'        => 'textarea',
+    '#title'       => t('Describe what you want to write about'),
+    '#placeholder' => t('E.g.: Write a 300-word introduction about Drupal headless architecture, professional tone.'),
+    '#rows'        => 4,
+    '#attributes'  => ['id' => 'ai-assistant-prompt'],
+  ];
+
+  $form['ai_assistant']['content_enhancer']['action'] = [
+    '#type'  => 'select',
+    '#title' => t('Action'),
+    '#options' => [
+      'generate' => t('Generate from prompt'),
+      'improve'  => t('Improve existing body'),
+      'summarize' => t('Summarize existing body'),
+      'translate_es' => t('Translate body to Spanish'),
+      'translate_en' => t('Translate body to English'),
+    ],
+    '#attributes' => ['id' => 'ai-assistant-action'],
+  ];
+
+  $form['ai_assistant']['content_enhancer']['generate_btn'] = [
+    '#type'       => 'button',
+    '#value'      => t('Generate with AI ✨'),
+    '#attributes' => [
+      'id'    => 'ai-assistant-generate-btn',
+      'class' => ['ai-assistant-btn'],
+      'type'  => 'button', // Prevent form submission
+    ],
+    '#limit_validation_errors' => [],
+  ];
+
+  $form['ai_assistant']['content_enhancer']['result'] = [
+    '#type'       => 'container',
+    '#attributes' => ['id' => 'ai-assistant-result', 'class' => ['ai-assistant-result', 'hidden']],
+  ];
+
+  // ── Tag suggester ────────────────────────────────────────────────────────────
+  $form['ai_assistant']['tag_suggester'] = [
+    '#type'  => 'fieldset',
+    '#title' => t('Tag suggester'),
+  ];
+
+  $form['ai_assistant']['tag_suggester']['suggest_btn'] = [
+    '#type'       => 'button',
+    '#value'      => t('Suggest tags from content 🏷️'),
+    '#attributes' => [
+      'id'    => 'ai-assistant-suggest-tags-btn',
+      'class' => ['ai-assistant-btn'],
+      'type'  => 'button',
+    ],
+    '#limit_validation_errors' => [],
+  ];
+
+  $form['ai_assistant']['tag_suggester']['tags_result'] = [
+    '#type'       => 'container',
+    '#attributes' => ['id' => 'ai-assistant-tags-result', 'class' => ['ai-assistant-tags-result', 'hidden']],
+  ];
+
+  $form['ai_assistant']['tag_suggester']['notice'] = [
+    '#markup' => '<p class="ai-assistant-notice">' . t('Click a suggested tag to add it to the Tags field.') . '</p>',
+  ];
+}
+
+/**
+ * Implements hook_theme().
+ */
+function drupal_ai_assistant_theme(): array {
+  return [
+    'ai_assistant_result' => [
+      'variables' => [
+        'content' => '',
+        'action'  => 'generate',
+      ],
+    ],
+  ];
+}

@@ -1,0 +1,26 @@
+drupal_ai_assistant.settings:
+  type: config_object
+  label: 'AI Assistant Settings'
+  mapping:
+    api_key_id:
+      type: string
+      label: 'Key module key ID for Anthropic API key'
+    model:
+      type: string
+      label: 'Claude model identifier'
+    max_tokens:
+      type: integer
+      label: 'Max tokens per API response'
+    max_tag_suggestions:
+      type: integer
+      label: 'Max tag suggestions per request'
+    enabled_bundles:
+      type: sequence
+      label: 'Content types where AI assistant is enabled'
+      sequence:
+        type: string
+    bundle_vocabularies:
+      type: sequence
+      label: 'Per-bundle vocabulary mapping'
+      sequence:
+        type: string

@@ -1,0 +1,8 @@
+'administer ai assistant':
+  title: 'Administer AI Assistant'
+  description: 'Configure API keys, model settings and enabled content types.'
+  restrict access: true
+
+'use ai assistant':
+  title: 'Use AI Assistant in node editor'
+  description: 'Generate content and suggest tags using the AI assistant.'

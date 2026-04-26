@@ -1,0 +1,11 @@
+name: 'Drupal AI Assistant'
+type: module
+description: 'Integrates Anthropic Claude API into Drupal. Generates and improves node body content, and suggests tags/categories automatically from the node editor.'
+package: 'Custom'
+core_version_requirement: ^10 || ^11
+version: '1.0.0'
+
+dependencies:
+  - drupal:node
+  - drupal:taxonomy
+  - key:key

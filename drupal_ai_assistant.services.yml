@@ -1,0 +1,22 @@
+services:
+
+  drupal_ai_assistant.anthropic:
+    class: Drupal\drupal_ai_assistant\Service\AnthropicService
+    arguments:
+      - '@config.factory'
+      - '@key.repository'
+      - '@logger.factory'
+      - '@http_client'
+
+  drupal_ai_assistant.content_enhancer:
+    class: Drupal\drupal_ai_assistant\Service\ContentEnhancerService
+    arguments:
+      - '@drupal_ai_assistant.anthropic'
+      - '@config.factory'
+
+  drupal_ai_assistant.tag_suggester:
+    class: Drupal\drupal_ai_assistant\Service\TagSuggesterService
+    arguments:
+      - '@drupal_ai_assistant.anthropic'
+      - '@entity_type.manager'
+      - '@config.factory'

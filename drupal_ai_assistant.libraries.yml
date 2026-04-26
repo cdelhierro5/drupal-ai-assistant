@@ -1,0 +1,11 @@
+assistant:
+  version: 1.0.0
+  css:
+    theme:
+      css/ai-assistant.css: {}
+  js:
+    js/ai-assistant.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

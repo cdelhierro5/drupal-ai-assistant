@@ -1,0 +1,6 @@
+api_key_id: ''
+model: 'claude-sonnet-4-20250514'
+max_tokens: 1024
+max_tag_suggestions: 8
+enabled_bundles: []
+bundle_vocabularies: {}

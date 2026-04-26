@@ -1,0 +1,23 @@
+drupal_ai_assistant.settings:
+  path: '/admin/config/content/ai-assistant'
+  defaults:
+    _form: '\Drupal\drupal_ai_assistant\Form\AiAssistantSettingsForm'
+    _title: 'AI Assistant Settings'
+  requirements:
+    _permission: 'administer ai assistant'
+
+drupal_ai_assistant.generate_content:
+  path: '/api/ai-assistant/generate'
+  defaults:
+    _controller: '\Drupal\drupal_ai_assistant\Controller\AiAssistantController::generateContent'
+  requirements:
+    _permission: 'use ai assistant'
+  methods: [POST]
+
+drupal_ai_assistant.suggest_tags:
+  path: '/api/ai-assistant/suggest-tags'
+  defaults:
+    _controller: '\Drupal\drupal_ai_assistant\Controller\AiAssistantController::suggestTags'
+  requirements:
+    _permission: 'use ai assistant'
+  methods: [POST]
