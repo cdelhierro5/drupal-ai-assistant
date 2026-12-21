@@ -1,7 +1,7 @@
 # Drupal AI Assistant
 
 > Integrates Anthropic Claude directly into the Drupal node editor. Generate content, improve writing, summarize, translate, and suggest taxonomy tags — without leaving the editing interface.  
-> Built by [Carlos Del Hierro](https://www.carlosdelhierro.com) — Drupal Senior Developer.
+> Built by [Carlos Del Hierro](https://www.carlosdelhierro.dev) — Drupal Senior Developer.
 
 [![Drupal](https://img.shields.io/badge/Drupal-10%2F11-0678BE?style=flat-square&logo=drupal)](https://www.drupal.org)
 [![Anthropic](https://img.shields.io/badge/Anthropic-Claude-D97757?style=flat-square)](https://www.anthropic.com)
@@ -476,7 +476,7 @@ Yes. All content sent to Claude (generate, improve, summarize, translate, tags) 
 ## Author
 
 **Carlos Del Hierro** — Drupal Senior Developer
-🌐 [carlosdelhierro.com](https://www.carlosdelhierro.com)
+🌐 [carlosdelhierro.dev](https://www.carlosdelhierro.dev)
 💼 [LinkedIn](https://www.linkedin.com/in/carlosdelhierrodev)
 🐙 [GitHub](https://github.com/cdelhierro5)
 
