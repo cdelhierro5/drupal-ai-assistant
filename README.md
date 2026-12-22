@@ -1,5 +1,8 @@
 # Drupal AI Assistant
 
+[![CI](https://github.com/cdelhierro5/drupal-ai-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/cdelhierro5/drupal-ai-assistant/actions/workflows/ci.yml)
+
+
 > Integrates Anthropic Claude directly into the Drupal node editor. Generate content, improve writing, summarize, translate, and suggest taxonomy tags — without leaving the editing interface.  
 > Built by [Carlos Del Hierro](https://www.carlosdelhierro.dev) — Drupal Senior Developer.
 
