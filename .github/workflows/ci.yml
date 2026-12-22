@@ -1,0 +1,12 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - run: find . -type f \( -name "*.php" -o -name "*.module" -o -name "*.inc" \) -print0 | xargs -0 -r -n1 php -l
